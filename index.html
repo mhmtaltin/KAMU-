@@ -3,24 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#f8fafc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KAMU İŞ" />
   <link id="apple-icon" rel="apple-touch-icon" href="" />
   <title>KAMU İŞ</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #131c31;
-      --card-2: #192540;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #2563eb;
-      --accent-2: #0ea5e9;
-      --ok: #16a34a;
-      --warn: #d97706;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-tx: #166534;
+      --new-bg: #f3e8ff;
+      --new-tx: #6b21a8;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -30,325 +29,240 @@
       color: var(--text);
       padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 84px);
     }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--accent);
+      color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center;
     }
-    .brand h1 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
-    .brand small { color: var(--muted); font-size: 12px; }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand small { color: var(--muted); font-size: 11px; }
     .btn {
-      border: 0; border-radius: 11px; padding: 9px 13px;
-      font-weight: 600; font-size: 13px; cursor: pointer; color: #fff;
-      background: var(--accent);
+      border: 0; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+      background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn.small { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-    .kapisi-win {
-      background: linear-gradient(160deg, #172554, #131c31 68%);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .kapisi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .pill {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
-      padding: 4px 9px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.22); color: #93c5fd;
-    }
-    .kapisi-win h2 { margin: 8px 0 4px; font-size: 17px; }
-    .kapisi-win p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.4; }
-    .kapisi-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .kapisi-actions a {
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .note-box {
-      margin-top: 10px; width: 100%; min-height: 56px; resize: vertical;
-      border-radius: 11px; border: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.65); color: var(--text);
-      padding: 9px 11px; font-size: 13px; font-family: inherit;
-    }
-    .stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-    .stat {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px; text-align: center;
-    }
-    .stat strong { display: block; font-size: 19px; }
+    .btn.secondary { background: #e2e8f0; color: var(--text); }
+    .btn.small { padding: 6px 10px; font-size: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat strong { display: block; font-size: 19px; color: var(--accent); }
     .stat span { font-size: 11px; color: var(--muted); }
-    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .input {
-      width: 100%; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); padding: 10px 12px; font-size: 14px;
+      width: 100%; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 14px; background: var(--card); margin-bottom: 10px;
     }
-    .tabs {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
-    }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
     .tab {
       border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600; white-space: nowrap;
-      cursor: pointer;
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
     .tab.active { background: var(--accent); color: #fff; border-color: transparent; }
     .job {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 13px; margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.04);
     }
-    .job-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-    .job h3 { margin: 0; font-size: 15px; }
-    .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
-    .tag { font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
-    .tag.kamu { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
-    .tag.kariyer { background: rgba(217, 119, 6, 0.2); color: #fcd34d; }
-    .job-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.75);
-      display: none; align-items: flex-end; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; background: var(--card); border-top-left-radius: 20px; border-top-right-radius: 20px;
-      padding: 16px 16px calc(env(safe-area-inset-bottom) + 18px);
-      border-top: 1px solid var(--border);
-    }
-    .modal h3 { margin: 0 0 10px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .badge.kamu { background: #dbeafe; color: #1e40af; }
+    .badge.new { background: var(--new-bg); color: var(--new-tx); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .job h3 { margin: 0 0 4px; font-size: 15px; line-height: 1.3; }
+    .org { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .meta { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .status { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
     .dock {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: rgba(11, 18, 32, 0.92); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
+      position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px calc(env(safe-area-inset-bottom) + 8px);
     }
-    .dock button {
-      background: none; border: 0; color: var(--muted); font-size: 12px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-    }
-    .dock button.active { color: #60a5fa; }
+    .dock button { background: none; border: 0; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .dock button.active { color: var(--accent); }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="brand">
-      <div class="brand-badge">Kİ</div>
+      <div class="logo">Kİ</div>
       <div>
         <h1>KAMU İŞ</h1>
-        <small>Kariyer Kapısı &amp; Kariyer.net Takip</small>
+        <small id="lastSync">Yükleniyor...</small>
       </div>
     </div>
-    <button class="btn small" id="openAdd">+ İlan Ekle</button>
+    <button class="btn small" id="refreshBtn">↻ Yenile</button>
   </div>
 
-  <section class="kapisi-win" aria-label="Kariyer Kapısı Penceresi">
-    <div class="kapisi-head">
-      <span class="pill">KARİYER KAPISI PENCERESİ</span>
-      <span id="saveState" style="font-size:11px;color:#86efac;">Kayıtlı</span>
-    </div>
-    <h2>CBİKO Kamu İşe Alım Portalı</h2>
-    <p>Resmi ilanlara doğrudan geçiş yapabilir, Kariyer.net ile kendi takip listeni tek ekranda tutabilirsin.</p>
-    <div class="kapisi-actions">
-      <a class="btn small" href="https://isealimkariyerkapisi.cbiko.gov.tr" target="_blank" rel="noopener">Kariyer Kapısı'nı Aç</a>
-      <a class="btn small secondary" href="https://www.kariyer.net/is-ilanlari" target="_blank" rel="noopener">Kariyer.net İlanları</a>
-    </div>
-    <textarea class="note-box" id="kapisiNote" placeholder="Kariyer Kapısı notun (KPSS puanı, başvuru tarihi, evrak hatırlatması)..."></textarea>
-  </section>
-
   <div class="stats">
-    <div class="stat"><strong id="statKamu">0</strong><span>Kamu İlanı</span></div>
+    <div class="stat"><strong id="statTotal">0</strong><span>Aktif İlan</span></div>
+    <div class="stat"><strong id="statNew">0</strong><span>Yeni İlan</span></div>
     <div class="stat"><strong id="statFav">0</strong><span>Favori</span></div>
-    <div class="stat"><strong id="statApp">0</strong><span>Başvuruldu</span></div>
   </div>
 
   <div id="viewJobs">
-    <div class="search-row">
-      <input class="input" id="searchInput" type="search" placeholder="Pozisyon, kurum veya şehir ara..." />
-    </div>
+    <input class="input" id="searchInput" type="search" placeholder="Pozisyon, kurum veya şehir ara..." />
     <div class="tabs" id="filterTabs">
       <button class="tab active" data-filter="all">Tümü</button>
-      <button class="tab" data-filter="kamu">Kariyer Kapısı</button>
-      <button class="tab" data-filter="kariyer">Kariyer.net</button>
+      <button class="tab" data-filter="new">Yeni İlanlar</button>
       <button class="tab" data-filter="fav">Favoriler</button>
-      <button class="tab" data-filter="applied">Başvuruldu</button>
+      <button class="tab" data-filter="applied">Başvurduklarım</button>
     </div>
+    <p class="status" id="statusMsg"></p>
     <div id="jobList"></div>
   </div>
 
   <div id="viewInfo" class="hidden">
     <div class="job">
-      <h3>Kişisel iOS Kurulum ve Notlar</h3>
-      <p class="meta" style="line-height:1.5;">
-        Verilerin bu cihazın tarayıcı hafızasında (<code>localStorage</code>) saklanır. İlan linkleri doğrudan resmi sayfalara gider; canlı ilan akışı için kendi notladığın veya kopyaladığın bağlantıları <strong>+ İlan Ekle</strong> ile ekleyebilirsin.
+      <h3>Nasıl Güncellenir?</h3>
+      <p class="meta">
+        1. Uygulama her açılışta ve <strong>Yenile</strong> butonuna bastığında <code>jobs.json</code> dosyasını okur.<br/>
+        2. Son başvuru tarihi (<code>deadline</code>) geçmiş ilanlar otomatik listeden kaldırılır.<br/>
+        3. Daha önce görmediğin yeni bir ilan eklendiğinde üstte <strong>YENİ İLAN</strong> rozeti çıkar.
       </p>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modal">
-    <div class="modal">
-      <h3>Yeni İlan Ekle</h3>
-      <div class="field">
-        <label>Kaynak</label>
-        <select class="input" id="fSource">
-          <option value="kamu">Kariyer Kapısı</option>
-          <option value="kariyer">Kariyer.net</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Pozisyon / Başlık</label>
-        <input class="input" id="fTitle" placeholder="Örn: Büro Personeli" />
-      </div>
-      <div class="field">
-        <label>Kurum / Şehir</label>
-        <input class="input" id="fOrg" placeholder="Örn: Bakanlık / Ankara" />
-      </div>
-      <div class="field">
-        <label>İlan Bağlantısı (isteğe bağlı)</label>
-        <input class="input" id="fUrl" type="url" placeholder="https://..." />
-      </div>
-      <div class="kapisi-actions">
-        <button class="btn" id="saveJob">Kaydet</button>
-        <button class="btn secondary" id="closeModal">İptal</button>
+      <div class="actions">
+        <a class="btn small" href="https://kariyerkapisi.gov.tr/isealim" target="_blank" rel="noopener">Kariyer Kapısı Portalı ↗</a>
       </div>
     </div>
   </div>
 
   <nav class="dock">
-    <button class="active" data-view="jobs"><span>📋</span><span>İlanlar</span></button>
-    <button data-view="favs"><span>⭐</span><span>Favoriler</span></button>
-    <button data-view="info"><span>ℹ️</span><span>Bilgi</span></button>
+    <button class="active" data-view="jobs">İlanlar</button>
+    <button data-view="favs">Favoriler</button>
+    <button data-view="info">Bilgi</button>
   </nav>
 
   <script>
-    const KEY = "kamu_is_state_v1";
-    const seed = [
-      { id: 1, source: "kamu", title: "Sözleşmeli Büro Personeli", org: "Kamu Kurumu • Merkez", url: "https://isealimkariyerkapisi.cbiko.gov.tr", fav: true, applied: false },
-      { id: 2, source: "kariyer", title: "İdari İşler Uzmanı", org: "Özel Sektör • Kariyer.net", url: "https://www.kariyer.net/is-ilanlari", fav: false, applied: false }
-    ];
-    let state = loadState();
-    let activeFilter = "all";
-
-    // SVG tabanlı özel iPhone uygulama simgesi
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#0f172a"/><rect x="14" y="14" width="152" height="152" rx="32" fill="#1d4ed8"/><text x="90" y="112" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="68" font-weight="800" fill="#ffffff">Kİ</text></svg>`;
+    const STATE_KEY = "kamu_is_v9_state";
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#1d4ed8"/><text x="90" y="112" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="68" font-weight="800" fill="#fff">Kİ</text></svg>`;
     document.getElementById("apple-icon").href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+    let state = loadState();
+    let jobs = [];
+    let filter = "all";
 
     function loadState() {
       try {
-        const raw = JSON.parse(localStorage.getItem(KEY));
-        if (raw && Array.isArray(raw.jobs)) return raw;
+        const s = JSON.parse(localStorage.getItem(STATE_KEY));
+        if (s && typeof s === "object") return s;
       } catch (_) {}
-      return { note: "", jobs: seed };
+      return { seenIds: [], favs: [], applied: [], lastSync: "" };
     }
-    function persist() {
-      localStorage.setItem(KEY, JSON.stringify(state));
-      const el = document.getElementById("saveState");
-      el.textContent = "Kaydedildi";
-      setTimeout(() => { el.textContent = "Kayıtlı"; }, 1200);
+    function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
     }
 
-    const noteEl = document.getElementById("kapisiNote");
-    noteEl.value = state.note || "";
-    noteEl.addEventListener("input", () => { state.note = noteEl.value; persist(); });
+    async function fetchJobs(isManual = false) {
+      const msg = document.getElementById("statusMsg");
+      msg.textContent = "Güncel ilanlar kontrol ediliyor...";
+      try {
+        const res = await fetch("jobs.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("jobs.json bulunamadı");
+        const data = await res.json();
+        const today = todayISO();
+
+        // Süresi dolan ilanları filtrele
+        const active = data.filter(item => !item.deadline || item.deadline >= today);
+        const prevSeen = new Set(state.seenIds || []);
+        const firstLoad = prevSeen.size === 0;
+
+        jobs = active.map(item => ({
+          ...item,
+          isNew: !firstLoad && !prevSeen.has(item.id)
+        }));
+
+        // Yeni görülen ID'leri kaydet
+        const nextSeen = new Set([...prevSeen, ...active.map(x => x.id)]);
+        state.seenIds = Array.from(nextSeen);
+        state.lastSync = new Date().toLocaleString("tr-TR");
+        saveState();
+
+        const newCount = jobs.filter(j => j.isNew).length;
+        msg.textContent = isManual
+          ? (newCount > 0 ? `${newCount} yeni ilan bulundu!` : "Liste güncel, yeni ilan yok.")
+          : "";
+        document.getElementById("lastSync").textContent = "Son: " + state.lastSync;
+        render();
+      } catch (e) {
+        msg.textContent = "jobs.json okunamadı. GitHub deposunda jobs.json dosyasının olduğundan emin ol.";
+      }
+    }
 
     function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const jobs = state.jobs.filter(j => {
-        if (activeFilter === "kamu" && j.source !== "kamu") return false;
-        if (activeFilter === "kariyer" && j.source !== "kariyer") return false;
-        if (activeFilter === "fav" && !j.fav) return false;
-        if (activeFilter === "applied" && !j.applied) return false;
+      const filtered = jobs.filter(j => {
+        const isFav = state.favs.includes(j.id);
+        const isApp = state.applied.includes(j.id);
+        if (filter === "new" && !j.isNew) return false;
+        if (filter === "fav" && !isFav) return false;
+        if (filter === "applied" && !isApp) return false;
         if (!q) return true;
-        return (j.title + " " + j.org).toLowerCase().includes(q);
+        return (j.title + " " + j.org + " " + (j.city || "")).toLowerCase().includes(q);
       });
 
       const list = document.getElementById("jobList");
-      list.innerHTML = jobs.length ? jobs.map(j => `
-        <article class="job">
-          <div class="job-top">
-            <div>
-              <h3>${esc(j.title)}</h3>
-              <div class="meta">${esc(j.org)}</div>
+      list.innerHTML = filtered.length ? filtered.map(j => {
+        const isFav = state.favs.includes(j.id);
+        const isApp = state.applied.includes(j.id);
+        return `
+          <article class="job">
+            <div class="badges">
+              <span class="badge kamu">Kariyer Kapısı</span>
+              ${j.isNew ? `<span class="badge new">YENİ İLAN</span>` : ""}
+              ${isApp ? `<span class="badge ok">✓ Başvuruldu</span>` : ""}
             </div>
-            <span class="tag ${j.source}">${j.source === "kamu" ? "Kariyer Kapısı" : "Kariyer.net"}</span>
-          </div>
-          <div class="job-actions">
-            ${j.url ? `<a class="btn small" href="${escAttr(j.url)}" target="_blank" rel="noopener" style="text-decoration:none;">Aç</a>` : ""}
-            <button class="btn small secondary" onclick="toggleFav(${j.id})">${j.fav ? "★ Favoride" : "☆ Favori"}</button>
-            <button class="btn small secondary" onclick="toggleApplied(${j.id})">${j.applied ? "✓ Başvuruldu" : "Başvurdum"}</button>
-            <button class="btn small secondary" onclick="removeJob(${j.id})">Sil</button>
-          </div>
-        </article>
-      `).join("") : `<div class="job"><p class="meta">Bu filtrede ilan bulunamadı.</p></div>`;
+            <h3>${esc(j.title)}</h3>
+            <div class="org">${esc(j.org)}</div>
+            <div class="meta">
+              ${esc(j.city || "")} • ${esc(j.kpss || "")} • ${esc(j.education || "")}<br/>
+              ${esc(j.dateText || j.deadline || "")}
+            </div>
+            <div class="actions">
+              <a class="btn small" href="${escAttr(j.url)}" target="_blank" rel="noopener">Başvur ↗</a>
+              <button class="btn small secondary" onclick="toggleFav('${esc(j.id)}')">${isFav ? "★ Favoride" : "☆ Favori"}</button>
+              <button class="btn small secondary" onclick="toggleApp('${esc(j.id)}')">${isApp ? "Başvuruyu Geri Al" : "Başvurdum İşaretle"}</button>
+            </div>
+          </article>
+        `;
+      }).join("") : `<div class="job"><p class="meta">Bu filtrede aktif ilan bulunamadı.</p></div>`;
 
-      document.getElementById("statKamu").textContent = state.jobs.filter(j => j.source === "kamu").length;
-      document.getElementById("statFav").textContent = state.jobs.filter(j => j.fav).length;
-      document.getElementById("statApp").textContent = state.jobs.filter(j => j.applied).length;
+      document.getElementById("statTotal").textContent = jobs.length;
+      document.getElementById("statNew").textContent = jobs.filter(j => j.isNew).length;
+      document.getElementById("statFav").textContent = state.favs.length;
     }
 
-    window.toggleFav = id => { const j = state.jobs.find(x => x.id === id); if (j) { j.fav = !j.fav; persist(); render(); } };
-    window.toggleApplied = id => { const j = state.jobs.find(x => x.id === id); if (j) { j.applied = !j.applied; persist(); render(); } };
-    window.removeJob = id => { state.jobs = state.jobs.filter(x => x.id !== id); persist(); render(); };
-
+    window.toggleFav = id => {
+      state.favs = state.favs.includes(id) ? state.favs.filter(x => x !== id) : [...state.favs, id];
+      saveState(); render();
+    };
+    window.toggleApp = id => {
+      state.applied = state.applied.includes(id) ? state.applied.filter(x => x !== id) : [...state.applied, id];
+      saveState(); render();
+    };
     function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-    function escAttr(s) { return /^https?:\/\//i.test(s) ? esc(s) : "#"; }
+    function escAttr(s) { return /^https?:\/\//i.test(s) ? esc(s) : "https://kariyerkapisi.gov.tr/isealim"; }
 
+    document.getElementById("refreshBtn").addEventListener("click", () => fetchJobs(true));
+    document.getElementById("searchInput").addEventListener("input", render);
     document.querySelectorAll("#filterTabs .tab").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll("#filterTabs .tab").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
-      activeFilter = b.dataset.filter;
+      filter = b.dataset.filter;
       render();
     }));
-    document.getElementById("searchInput").addEventListener("input", render);
-
-    const modal = document.getElementById("modal");
-    document.getElementById("openAdd").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("saveJob").addEventListener("click", () => {
-      const title = document.getElementById("fTitle").value.trim();
-      if (!title) return;
-      state.jobs.unshift({
-        id: Date.now(),
-        source: document.getElementById("fSource").value,
-        title,
-        org: document.getElementById("fOrg").value.trim() || "Belirtilmedi",
-        url: document.getElementById("fUrl").value.trim(),
-        fav: false,
-        applied: false
-      });
-      document.getElementById("fTitle").value = "";
-      document.getElementById("fOrg").value = "";
-      document.getElementById("fUrl").value = "";
-      modal.classList.remove("open");
-      persist();
-      render();
-    });
-
-    document.querySelectorAll(".dock button").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".dock button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const v = btn.dataset.view;
+    document.querySelectorAll(".dock button").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".dock button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const v = b.dataset.view;
       document.getElementById("viewInfo").classList.toggle("hidden", v !== "info");
       document.getElementById("viewJobs").classList.toggle("hidden", v === "info");
-      if (v === "favs") {
-        activeFilter = "fav";
-        document.querySelectorAll("#filterTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.filter === "fav"));
-      } else if (v === "jobs" && activeFilter === "fav") {
-        activeFilter = "all";
-        document.querySelectorAll("#filterTabs .tab").forEach(t => t.classList.toggle("active", t.dataset.filter === "all"));
-      }
+      if (v === "favs") filter = "fav";
+      if (v === "jobs" && filter === "fav") filter = "all";
       render();
     }));
 
-    render();
+    fetchJobs(false);
   </script>
 </body>
 </html>
